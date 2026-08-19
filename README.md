@@ -1,24 +1,24 @@
 # Flux
 
-GStreamer + Qt Widgets 妗岄潰鎾斁鍣紙Core锛夈€?
+GStreamer + Qt Widgets 桌面播放器（Core）。
 
-鏈粨搴撳湪 Windows 涓婁娇鐢?**Qt 5.14.2锛圡inGW 64锛?* 涓?**GStreamer MinGW 64** 鏋勫缓锛圓PI 闄愬埗鍦?Qt 5.14.2锛夈€侺inux 鍚屾牱渚濊禆绯荤粺 Qt 涓?GStreamer銆?
+本仓库在 Windows 上使用 **Qt 5.14.2（MinGW 64）** 与 **GStreamer MinGW 64** 构建（API 限制在 Qt 5.14.2）。Linux 同样依赖系统 Qt 与 GStreamer。
 
-## 渚濊禆
+## 依赖
 
-- Qt 5.14.2 Widgets锛圕ore / Gui / Test锛?
-- GStreamer 1.x锛堝惈 playbin3銆佸熀纭€瑙ｇ爜鎻掍欢锛?
-- CMake 鈮?3.16锛孋++17 缂栬瘧鍣?
+- Qt 5.14.2 Widgets（Core / Gui / Test）
+- GStreamer 1.x（含 playbin3、基础解码插件）
+- CMake ≥ 3.16，C++17 编译器
 
 ### Windows
 
-瀹夎 [GStreamer MinGW runtime + devel](https://gstreamer.freedesktop.org/download/)銆?
-閰嶇疆鍚庣‘璁ょ幆澧冨彉閲?`GSTREAMER_1_0_ROOT_MINGW_X86_64`锛圡SVC 鍖呭垯鐢?`GSTREAMER_1_0_ROOT_MSVC_X86_64`锛夈€?
-`PATH` 闇€鍖呭惈瀵瑰簲 `bin` 鐩綍銆?
+安装 [GStreamer MinGW runtime + devel](https://gstreamer.freedesktop.org/download/)。
+配置后确认环境变量 `GSTREAMER_1_0_ROOT_MINGW_X86_64`（MSVC 包则用 `GSTREAMER_1_0_ROOT_MSVC_X86_64`）。
+`PATH` 需包含对应 `bin` 目录。
 
-Qt 绀轰緥璺緞锛歚C:\Qt\Qt5.14.2\5.14.2\mingw73_64`銆?
+Qt 示例路径：`C:\Qt\Qt5.14.2\5.14.2\mingw73_64`。
 
-### Linux锛圖ebian/Ubuntu 绀轰緥锛?
+### Linux（Debian/Ubuntu 示例）
 
 ```bash
 sudo apt install cmake qtbase5-dev \
@@ -27,9 +27,9 @@ sudo apt install cmake qtbase5-dev \
   gstreamer1.0-plugins-bad gstreamer1.0-libav
 ```
 
-## 鏋勫缓
+## 构建
 
-Windows锛圡inGW 64 涓庢湰鏈?Qt 5.14.2锛夛細
+Windows（MinGW 64 与本机 Qt 5.14.2）：
 
 ```bash
 cmake -S . -B build -G "MinGW Makefiles" ^
@@ -40,7 +40,7 @@ cmake --build build -j16
 ctest --test-dir build --output-on-failure
 ```
 
-Linux锛?
+Linux：
 
 ```bash
 cmake -S . -B build
@@ -48,13 +48,13 @@ cmake --build build -j16
 ctest --test-dir build --output-on-failure
 ```
 
-## Core 鎵嬪伐楠屾敹
+## Core 手工验收
 
-1. 鎵撳紑鏈湴 mp4/mkv锛岀敾闈㈠湪绐楀彛鍐咃紙涓嶆槸鐙珛 Gst 绐楀彛锛夈€?
-2. 鎾斁/鏆傚仠/鍋滄/鎷栧姩杩涘害/闊抽噺/闈欓煶銆?
-3. F 鍏ㄥ睆锛孍sc 閫€鍑恒€?
-4. 鎷栨斁鏂囦欢鍒扮獥鍙ｅ彲鎾斁銆?
-5. `Flux path/to/file.mkv` 鍚姩鍗虫挱銆?
-6. `Movie.mkv` 鏃佹斁 `Movie.srt`锛屽瓧骞曞嚭鐜帮紱鏃犲鎸傛椂鍐呭祵瀛楀箷锛堣嫢鏈夛級浠嶅彲鐢ㄣ€?
-7. 鎷旀帀纭В锛堟垨鐢ㄦ棤 d3d11 鐜锛変粛鑳借蒋浠舵挱鏀撅紝涓嶅脊纭В澶辫触妗嗐€?
-8. 鎵撳紑鍧忔枃浠讹細瀵硅瘽妗?鎻愮ず锛岃繘绋嬩笉宕╂簝銆?
+1. 打开本地 mp4/mkv，画面在窗口内（不是独立 Gst 窗口）。
+2. 播放/暂停/停止/拖动进度/音量/静音。
+3. F 全屏，Esc 退出。
+4. 拖放文件到窗口可播放。
+5. `Flux path/to/file.mkv` 启动即播。
+6. `Movie.mkv` 旁放 `Movie.srt`，字幕出现；无外挂时内嵌字幕（若有）仍可用。
+7. 拔掉硬解（或用无 d3d11 环境）仍能软件播放，不弹硬解失败框。
+8. 打开坏文件：对话框/提示，进程不崩溃。
